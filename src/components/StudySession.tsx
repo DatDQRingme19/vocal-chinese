@@ -190,8 +190,8 @@ export function StudySession({
     const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
     return (
-      <section className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+      <section className="mx-auto max-w-2xl rounded-2xl border border-pink-100 bg-white p-6 text-center shadow-sm shadow-pink-100/60 sm:p-8">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-100 text-pink-600">
           <Trophy className="h-8 w-8" />
         </div>
         <h2 className="text-2xl font-bold text-slate-900">
@@ -210,22 +210,22 @@ export function StudySession({
               {mode === 'flashcard' ? 'Đã nhớ' : 'Trả lời đúng'}
             </div>
           </div>
-          <div className="rounded-xl bg-rose-50 p-4">
-            <div className="text-2xl font-bold text-rose-700">{missedWords.length}</div>
-            <div className="text-xs font-medium text-rose-600">Cần ôn lại</div>
+          <div className="rounded-xl bg-red-50 p-4">
+            <div className="text-2xl font-bold text-red-700">{missedWords.length}</div>
+            <div className="text-xs font-medium text-red-600">Cần ôn lại</div>
           </div>
-          <div className="rounded-xl bg-amber-50 p-4">
-            <div className="text-2xl font-bold text-amber-700">{accuracy}%</div>
-            <div className="text-xs font-medium text-amber-600">Độ chính xác</div>
+          <div className="rounded-xl bg-pink-50 p-4">
+            <div className="text-2xl font-bold text-pink-700">{accuracy}%</div>
+            <div className="text-xs font-medium text-pink-600">Độ chính xác</div>
           </div>
         </div>
 
         {missedWords.length > 0 && (
-          <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+          <div className="mb-6 rounded-xl border border-pink-100 bg-pink-50/50 p-4 text-left">
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-pink-700/70">
               Các từ cần ôn lại:
             </h3>
-            <ul className="divide-y divide-slate-200/70 text-sm">
+            <ul className="divide-y divide-pink-100 text-sm">
               {missedWords.map((w) => (
                 <li
                   key={w.id}
@@ -236,14 +236,14 @@ export function StudySession({
                       {w.hanzi}
                     </span>
                     {w.pinyin && (
-                      <span className="text-xs font-medium text-rose-600">
+                      <span className="text-xs font-medium text-pink-600">
                         {w.pinyin}
                       </span>
                     )}
                     <button
                       type="button"
                       onClick={() => speakChinese(w.hanzi)}
-                      className="rounded-full p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      className="rounded-full p-1 text-pink-400 hover:bg-pink-100 hover:text-pink-600"
                       title="Nghe phát âm"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
@@ -261,7 +261,7 @@ export function StudySession({
             <button
               type="button"
               onClick={() => restartWithWords(missedWords)}
-              className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-rose-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-pink-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-pink-200 hover:bg-pink-600"
             >
               <RotateCcw className="h-4 w-4" />
               Ôn lại {missedWords.length} từ chưa nhớ
@@ -278,7 +278,7 @@ export function StudySession({
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-white px-5 py-2.5 text-sm font-semibold text-pink-700 hover:bg-pink-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Chọn ngày khác
@@ -299,14 +299,14 @@ export function StudySession({
         <button
           type="button"
           onClick={onExit}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-200/70 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-pink-700 transition hover:bg-pink-100/80 hover:text-pink-900"
         >
           <ArrowLeft className="h-4 w-4" />
           Thoát
         </button>
 
         <div className="flex items-center gap-2.5 text-xs font-semibold">
-          <span className="rounded-full bg-rose-50 px-3 py-1 text-rose-700">
+          <span className="rounded-full bg-pink-100 px-3 py-1 text-pink-700">
             {mode === 'flashcard' ? 'Flashcard' : 'Luyện gõ'} •{' '}
             {isZhToVi ? 'Trung → Việt' : 'Việt → Trung'}
           </span>
@@ -316,9 +316,9 @@ export function StudySession({
         </div>
       </div>
 
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+      <div className="h-2 overflow-hidden rounded-full bg-pink-100">
         <div
-          className="h-full rounded-full bg-rose-600 transition-all duration-300"
+          className="h-full rounded-full bg-pink-500 transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
@@ -326,11 +326,11 @@ export function StudySession({
       {/* CHẾ ĐỘ 1: LẬT THẺ FLASHCARD 3D */}
       {mode === 'flashcard' ? (
         <section className="space-y-4">
-          <div className="flex items-center justify-between px-1 text-xs text-slate-400">
+          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
             <span>Ngày thêm: {formatDateVN(currentWord.date)}</span>
             <span>
               Đã nhớ: <strong className="text-emerald-600">{correctIds.size}</strong> • Chưa nhớ:{' '}
-              <strong className="text-rose-600">{wrongIds.size}</strong>
+              <strong className="text-red-500">{wrongIds.size}</strong>
             </span>
           </div>
 
@@ -349,8 +349,8 @@ export function StudySession({
               }`}
             >
               {/* Mặt trước */}
-              <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
-                <span className="mb-3 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <div className="backface-hidden absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-pink-100 bg-white p-6 text-center shadow-sm shadow-pink-100/60 sm:p-8">
+                <span className="mb-3 rounded-full bg-pink-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-pink-500">
                   Mặt trước • Bấm để lật (Space)
                 </span>
 
@@ -366,14 +366,14 @@ export function StudySession({
                           e.stopPropagation();
                           speakChinese(currentWord.hanzi);
                         }}
-                        className="rounded-full bg-rose-100 p-2.5 text-rose-700 transition hover:bg-rose-200"
+                        className="rounded-full bg-pink-100 p-2.5 text-pink-600 transition hover:bg-pink-200"
                         title="Nghe phát âm tiếng Trung"
                       >
                         <Volume2 className="h-5 w-5" />
                       </button>
                     </div>
                     {showPinyinOnFront && currentWord.pinyin && (
-                      <p className="text-lg font-medium text-rose-600">
+                      <p className="text-lg font-medium text-pink-600">
                         {currentWord.pinyin}
                       </p>
                     )}
@@ -388,8 +388,8 @@ export function StudySession({
               </div>
 
               {/* Mặt sau */}
-              <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-6 text-center shadow-sm sm:p-8">
-                <span className="mb-3 rounded-full bg-rose-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-rose-700">
+              <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-pink-300 bg-pink-50/80 p-6 text-center shadow-sm sm:p-8">
+                <span className="mb-3 rounded-full bg-pink-200/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-pink-700">
                   Đáp án
                 </span>
 
@@ -404,7 +404,7 @@ export function StudySession({
                         e.stopPropagation();
                         speakChinese(currentWord.hanzi);
                       }}
-                      className="rounded-full bg-white p-2 text-rose-700 shadow-sm transition hover:bg-rose-100"
+                      className="rounded-full bg-white p-2 text-pink-600 shadow-sm transition hover:bg-pink-100"
                       title="Nghe phát âm tiếng Trung"
                     >
                       <Volume2 className="h-5 w-5" />
@@ -412,7 +412,7 @@ export function StudySession({
                   </div>
 
                   {currentWord.pinyin && (
-                    <p className="text-lg font-semibold text-rose-600">
+                    <p className="text-lg font-semibold text-pink-600">
                       {currentWord.pinyin}
                     </p>
                   )}
@@ -436,7 +436,7 @@ export function StudySession({
             <button
               type="button"
               onClick={() => handleFlashcardRate(false)}
-              className="flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100"
+              className="flex items-center justify-center gap-2 rounded-xl border border-pink-200 bg-white px-4 py-3.5 text-sm font-bold text-pink-600 transition hover:bg-pink-100/70"
             >
               <X className="h-5 w-5" />
               Chưa nhớ (Phím 1)
@@ -453,17 +453,17 @@ export function StudySession({
         </section>
       ) : (
         /* CHẾ ĐỘ 2: LUYỆN GÕ KIỂM TRA ĐÚNG/SAI (GIỐNG ENGLISH-VOCAL-APP) */
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <section className="rounded-2xl border border-pink-100 bg-white p-6 shadow-sm shadow-pink-100/60 sm:p-8">
           <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
             <span>Ngày thêm: {formatDateVN(currentWord.date)}</span>
             <span>
               Đúng: <strong className="text-emerald-600">{correctIds.size}</strong> • Sai:{' '}
-              <strong className="text-rose-600">{wrongIds.size}</strong>
+              <strong className="text-red-500">{wrongIds.size}</strong>
             </span>
           </div>
 
           {/* Nội dung đề bài */}
-          <div className="my-5 rounded-2xl bg-slate-50 px-5 py-7 text-center">
+          <div className="my-5 rounded-2xl border border-pink-100 bg-pink-50/60 px-5 py-7 text-center">
             {isZhToVi ? (
               <div className="space-y-2">
                 <div className="flex items-center justify-center gap-2.5">
@@ -473,21 +473,21 @@ export function StudySession({
                   <button
                     type="button"
                     onClick={() => speakChinese(currentWord.hanzi)}
-                    className="rounded-full bg-rose-100 p-2 text-rose-700 transition hover:bg-rose-200"
+                    className="rounded-full bg-pink-100 p-2 text-pink-600 transition hover:bg-pink-200"
                     title="Nghe phát âm tiếng Trung"
                   >
                     <Volume2 className="h-5 w-5" />
                   </button>
                 </div>
                 {showPinyinOnFront && currentWord.pinyin && (
-                  <p className="text-base font-medium text-rose-600">
+                  <p className="text-base font-medium text-pink-600">
                     {currentWord.pinyin}
                   </p>
                 )}
               </div>
             ) : (
               <div className="space-y-1">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <span className="text-xs font-semibold uppercase tracking-wide text-pink-400">
                   Nghĩa Tiếng Việt
                 </span>
                 <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
@@ -518,11 +518,11 @@ export function StudySession({
                     ? 'Gõ nghĩa tiếng Việt...'
                     : 'VD: 你好 hoặc ni hao...'
                 }
-                className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-100"
+                className="flex-1 rounded-xl border border-pink-200 px-4 py-3 text-base outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700"
+                className="rounded-xl bg-pink-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-pink-200 transition hover:bg-pink-600"
               >
                 Kiểm tra
               </button>
@@ -535,7 +535,7 @@ export function StudySession({
               className={`mt-4 flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold ${
                 checkResult === 'correct'
                   ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border border-rose-200 bg-rose-50 text-rose-800'
+                  : 'border border-red-200 bg-red-50 text-red-800'
               }`}
             >
               {checkResult === 'correct' ? (
@@ -545,7 +545,7 @@ export function StudySession({
                 </>
               ) : (
                 <>
-                  <XCircle className="h-5 w-5 shrink-0 text-rose-600" />
+                  <XCircle className="h-5 w-5 shrink-0 text-red-600" />
                   <span>
                     Chưa đúng rồi. Bạn có thể thử lại hoặc bấm nút bên dưới để xem đáp án.
                   </span>
@@ -559,7 +559,7 @@ export function StudySession({
             <button
               type="button"
               onClick={() => setShowAnswer((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+              className="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2.5 text-sm font-semibold text-pink-700 transition hover:bg-pink-100"
             >
               {showAnswer ? (
                 <>
@@ -586,8 +586,8 @@ export function StudySession({
 
           {/* Khung hiển thị đáp án khi người dùng bấm nút */}
           {showAnswer && (
-            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50/60 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-rose-600">
+            <div className="mt-4 rounded-xl border border-pink-200 bg-pink-50/70 p-4">
+              <div className="text-xs font-semibold uppercase tracking-wide text-pink-600">
                 {isZhToVi ? 'Đáp án Tiếng Việt & Pinyin' : 'Đáp án Tiếng Trung'}
               </div>
               {isZhToVi ? (
@@ -596,7 +596,7 @@ export function StudySession({
                     {currentWord.vietnamese}
                   </p>
                   {currentWord.pinyin && (
-                    <p className="text-sm font-medium text-rose-700">
+                    <p className="text-sm font-medium text-pink-700">
                       Pinyin: {currentWord.pinyin}
                     </p>
                   )}
@@ -607,14 +607,14 @@ export function StudySession({
                     {currentWord.hanzi}
                   </span>
                   {currentWord.pinyin && (
-                    <span className="rounded-md bg-white px-2.5 py-0.5 text-sm font-medium text-rose-700">
+                    <span className="rounded-md bg-white px-2.5 py-0.5 text-sm font-medium text-pink-600">
                       {currentWord.pinyin}
                     </span>
                   )}
                   <button
                     type="button"
                     onClick={() => speakChinese(currentWord.hanzi)}
-                    className="rounded-full bg-white p-1.5 text-rose-700 shadow-sm hover:bg-rose-100"
+                    className="rounded-full bg-white p-1.5 text-pink-600 shadow-sm hover:bg-pink-100"
                     title="Nghe phát âm"
                   >
                     <Volume2 className="h-4 w-4" />
@@ -627,7 +627,7 @@ export function StudySession({
       )}
 
       {/* Mục ghi chú cho từng từ (dùng chung cho cả 2 chế độ) */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm shadow-pink-100/60">
         <div className="mb-2 flex items-center justify-between">
           <label
             htmlFor="study-note"

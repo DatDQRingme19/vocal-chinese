@@ -83,7 +83,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
   return (
     <div className="space-y-6">
       {/* 1. Chọn phạm vi ngày */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm shadow-pink-100/60 sm:p-6">
         <h2 className="mb-1 text-lg font-bold text-slate-900">
           1. Chọn phạm vi từ cần học
         </h2>
@@ -97,11 +97,11 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setFilterMode('single')}
             className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-left transition ${
               filterMode === 'single'
-                ? 'border-rose-600 bg-rose-50/70 text-rose-900 ring-1 ring-rose-600'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50 text-pink-900 ring-1 ring-pink-500'
+                : 'border-pink-100 bg-white text-slate-700 hover:bg-pink-50/50'
             }`}
           >
-            <Calendar className="h-5 w-5 shrink-0 text-rose-600" />
+            <Calendar className="h-5 w-5 shrink-0 text-pink-500" />
             <div>
               <div className="text-sm font-semibold">Theo 1 ngày</div>
               <div className="text-xs text-slate-500">Ôn từ của một ngày</div>
@@ -113,11 +113,11 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setFilterMode('multiple')}
             className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-left transition ${
               filterMode === 'multiple'
-                ? 'border-rose-600 bg-rose-50/70 text-rose-900 ring-1 ring-rose-600'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50 text-pink-900 ring-1 ring-pink-500'
+                : 'border-pink-100 bg-white text-slate-700 hover:bg-pink-50/50'
             }`}
           >
-            <CalendarDays className="h-5 w-5 shrink-0 text-rose-600" />
+            <CalendarDays className="h-5 w-5 shrink-0 text-pink-500" />
             <div>
               <div className="text-sm font-semibold">Các ngày được chọn</div>
               <div className="text-xs text-slate-500">Tích chọn nhiều ngày</div>
@@ -129,11 +129,11 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setFilterMode('range')}
             className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-left transition ${
               filterMode === 'range'
-                ? 'border-rose-600 bg-rose-50/70 text-rose-900 ring-1 ring-rose-600'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50 text-pink-900 ring-1 ring-pink-500'
+                : 'border-pink-100 bg-white text-slate-700 hover:bg-pink-50/50'
             }`}
           >
-            <CalendarRange className="h-5 w-5 shrink-0 text-rose-600" />
+            <CalendarRange className="h-5 w-5 shrink-0 text-pink-500" />
             <div>
               <div className="text-sm font-semibold">Khoảng thời gian</div>
               <div className="text-xs text-slate-500">Từ ngày ... đến ngày ...</div>
@@ -143,7 +143,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
 
         {/* Chi tiết từng chế độ chọn ngày */}
         {filterMode === 'single' && (
-          <div className="space-y-3 rounded-xl bg-slate-50 p-4">
+          <div className="space-y-3 rounded-xl bg-pink-50/60 p-4">
             <div className="flex flex-wrap items-center gap-3">
               <label className="text-sm font-medium text-slate-700">
                 Chọn ngày:
@@ -152,7 +152,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                 type="date"
                 value={singleDate}
                 onChange={(e) => setSingleDate(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-rose-500"
+                className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-pink-400"
               />
             </div>
 
@@ -166,8 +166,8 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                     onClick={() => setSingleDate(date)}
                     className={`rounded-full px-2.5 py-1 text-xs font-medium transition ${
                       singleDate === date
-                        ? 'bg-rose-600 text-white'
-                        : 'border border-slate-200 bg-white text-slate-600 hover:border-rose-300'
+                        ? 'bg-pink-500 text-white shadow-sm shadow-pink-200'
+                        : 'border border-pink-200 bg-white text-slate-600 hover:border-pink-400 hover:text-pink-600'
                     }`}
                   >
                     {formatDateVN(date)} ({count})
@@ -179,7 +179,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
         )}
 
         {filterMode === 'multiple' && (
-          <div className="space-y-3 rounded-xl bg-slate-50 p-4">
+          <div className="space-y-3 rounded-xl bg-pink-50/60 p-4">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-slate-700">
                 Chọn các ngày muốn học ({selectedDates.length} ngày):
@@ -190,11 +190,11 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   onClick={() =>
                     setSelectedDates(availableDates.map(([date]) => date))
                   }
-                  className="text-xs font-semibold text-rose-600 hover:underline"
+                  className="text-xs font-semibold text-pink-600 hover:underline"
                 >
                   Chọn tất cả
                 </button>
-                <span className="text-slate-300">|</span>
+                <span className="text-pink-200">|</span>
                 <button
                   type="button"
                   onClick={() => setSelectedDates([])}
@@ -220,12 +220,12 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                       onClick={() => toggleDate(date)}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                         checked
-                          ? 'border-rose-600 bg-rose-600 text-white shadow-sm'
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-rose-300'
+                          ? 'border-pink-500 bg-pink-500 text-white shadow-sm shadow-pink-200'
+                          : 'border-pink-200 bg-white text-slate-700 hover:border-pink-400'
                       }`}
                     >
                       {formatDateVN(date)}{' '}
-                      <span className={checked ? 'text-rose-200' : 'text-slate-400'}>
+                      <span className={checked ? 'text-pink-100' : 'text-pink-400'}>
                         • {count} từ
                       </span>
                     </button>
@@ -237,7 +237,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
         )}
 
         {filterMode === 'range' && (
-          <div className="space-y-3 rounded-xl bg-slate-50 p-4">
+          <div className="space-y-3 rounded-xl bg-pink-50/60 p-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <label className="text-sm font-medium text-slate-700">Từ ngày:</label>
@@ -245,7 +245,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   type="date"
                   value={rangeStart}
                   onChange={(e) => setRangeStart(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-rose-500"
+                  className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-pink-400"
                 />
               </div>
               <div className="flex items-center gap-2">
@@ -254,7 +254,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   type="date"
                   value={rangeEnd}
                   onChange={(e) => setRangeEnd(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-rose-500"
+                  className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-pink-400"
                 />
               </div>
             </div>
@@ -267,7 +267,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   setRangeStart(getDaysAgoDateString(6));
                   setRangeEnd(getTodayDateString());
                 }}
-                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-rose-300"
+                className="rounded-full border border-pink-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-pink-400 hover:text-pink-600"
               >
                 7 ngày qua
               </button>
@@ -277,7 +277,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   setRangeStart(getDaysAgoDateString(29));
                   setRangeEnd(getTodayDateString());
                 }}
-                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-rose-300"
+                className="rounded-full border border-pink-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-pink-400 hover:text-pink-600"
               >
                 30 ngày qua
               </button>
@@ -287,7 +287,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   setRangeStart('');
                   setRangeEnd('');
                 }}
-                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-rose-300"
+                className="rounded-full border border-pink-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-pink-400 hover:text-pink-600"
               >
                 Tất cả các ngày
               </button>
@@ -297,7 +297,7 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
       </section>
 
       {/* 2. Chọn hình thức & chiều học */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm shadow-pink-100/60 sm:p-6">
         <h2 className="mb-4 text-lg font-bold text-slate-900">
           2. Chọn chế độ học
         </h2>
@@ -309,12 +309,12 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setMode('flashcard')}
             className={`rounded-xl border p-4 text-left transition ${
               mode === 'flashcard'
-                ? 'border-rose-600 bg-rose-50/70 ring-1 ring-rose-600'
-                : 'border-slate-200 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50 ring-1 ring-pink-500'
+                : 'border-pink-100 hover:bg-pink-50/50'
             }`}
           >
             <div className="mb-1 flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Layers className="h-4 w-4 text-rose-600" />
+              <Layers className="h-4 w-4 text-pink-500" />
               Lật thẻ Flashcard (3D)
             </div>
             <p className="text-xs text-slate-600">
@@ -327,12 +327,12 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setMode('typing')}
             className={`rounded-xl border p-4 text-left transition ${
               mode === 'typing'
-                ? 'border-rose-600 bg-rose-50/70 ring-1 ring-rose-600'
-                : 'border-slate-200 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50 ring-1 ring-pink-500'
+                : 'border-pink-100 hover:bg-pink-50/50'
             }`}
           >
             <div className="mb-1 flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Keyboard className="h-4 w-4 text-rose-600" />
+              <Keyboard className="h-4 w-4 text-pink-500" />
               Luyện gõ (Kiểm tra Đúng/Sai)
             </div>
             <p className="text-xs text-slate-600">
@@ -348,12 +348,12 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setDirection('zh-to-vi')}
             className={`rounded-xl border p-3.5 text-left transition ${
               direction === 'zh-to-vi'
-                ? 'border-rose-600 bg-rose-50/50 ring-1 ring-rose-600'
-                : 'border-slate-200 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50/80 ring-1 ring-pink-500'
+                : 'border-pink-100 hover:bg-pink-50/50'
             }`}
           >
             <div className="mb-0.5 flex items-center gap-2 text-sm font-bold text-slate-900">
-              <ArrowLeftRight className="h-4 w-4 text-rose-600" />
+              <ArrowLeftRight className="h-4 w-4 text-pink-500" />
               Tiếng Trung → Tiếng Việt
             </div>
             <p className="text-xs text-slate-600">
@@ -366,12 +366,12 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
             onClick={() => setDirection('vi-to-zh')}
             className={`rounded-xl border p-3.5 text-left transition ${
               direction === 'vi-to-zh'
-                ? 'border-rose-600 bg-rose-50/50 ring-1 ring-rose-600'
-                : 'border-slate-200 hover:bg-slate-50'
+                ? 'border-pink-500 bg-pink-50/80 ring-1 ring-pink-500'
+                : 'border-pink-100 hover:bg-pink-50/50'
             }`}
           >
             <div className="mb-0.5 flex items-center gap-2 text-sm font-bold text-slate-900">
-              <ArrowLeftRight className="h-4 w-4 text-rose-600" />
+              <ArrowLeftRight className="h-4 w-4 text-pink-500" />
               Tiếng Việt → Tiếng Trung
             </div>
             <p className="text-xs text-slate-600">
@@ -380,16 +380,16 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-pink-100 pt-4">
           <div className="flex flex-wrap items-center gap-4">
             <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700">
               <input
                 type="checkbox"
                 checked={shuffle}
                 onChange={(e) => setShuffle(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 accent-rose-600"
+                className="h-4 w-4 rounded border-pink-300 accent-pink-500"
               />
-              <Shuffle className="h-4 w-4 text-slate-400" />
+              <Shuffle className="h-4 w-4 text-pink-400" />
               <span>Trộn ngẫu nhiên</span>
             </label>
 
@@ -399,9 +399,9 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
                   type="checkbox"
                   checked={showPinyinOnFront}
                   onChange={(e) => setShowPinyinOnFront(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 accent-rose-600"
+                  className="h-4 w-4 rounded border-pink-300 accent-pink-500"
                 />
-                <Eye className="h-4 w-4 text-slate-400" />
+                <Eye className="h-4 w-4 text-pink-400" />
                 <span>Hiện Pinyin ở mặt trước</span>
               </label>
             )}
@@ -410,13 +410,13 @@ export function StudySetup({ words, onStartStudy }: StudySetupProps) {
           <div className="flex items-center gap-4">
             <span className="text-sm text-slate-600">
               Tìm thấy{' '}
-              <strong className="text-rose-700">{matchingWords.length}</strong> từ
+              <strong className="text-pink-600">{matchingWords.length}</strong> từ
             </span>
             <button
               type="button"
               disabled={matchingWords.length === 0}
               onClick={handleStart}
-              className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex items-center gap-2 rounded-xl bg-pink-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-pink-200 transition hover:bg-pink-600 disabled:cursor-not-allowed disabled:bg-pink-200"
             >
               <Play className="h-4 w-4 fill-current" />
               Bắt đầu học
