@@ -66,7 +66,7 @@ export function AddWordView({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!hanzi.trim() || !vietnamese.trim()) return;
+    if (!hanzi.trim() && !pinyin.trim() && !vietnamese.trim() && !note.trim()) return;
 
     onAddWord({
       date: selectedDate,
@@ -93,7 +93,15 @@ export function AddWordView({
   };
 
   const saveEdit = () => {
-    if (!editDraft || !editDraft.hanzi.trim() || !editDraft.vietnamese.trim()) return;
+    if (
+      !editDraft ||
+      (!editDraft.hanzi.trim() &&
+        !editDraft.pinyin.trim() &&
+        !editDraft.vietnamese.trim() &&
+        !editDraft.note.trim())
+    ) {
+      return;
+    }
     onUpdateWord({
       ...editDraft,
       hanzi: editDraft.hanzi.trim(),
@@ -137,11 +145,10 @@ export function AddWordView({
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Tiếng Trung (Chữ Hán) <span className="text-rose-500">*</span>
+                Tiếng Trung (Chữ Hán)
               </label>
               <input
                 type="text"
-                required
                 placeholder="VD: 你好, 学习"
                 value={hanzi}
                 onChange={(e) => setHanzi(e.target.value)}
@@ -151,11 +158,10 @@ export function AddWordView({
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Pinyin <span className="text-rose-500">*</span>
+                Pinyin
               </label>
               <input
                 type="text"
-                required
                 placeholder="VD: nǐ hǎo, xué xí"
                 value={pinyin}
                 onChange={(e) => setPinyin(e.target.value)}
@@ -167,11 +173,10 @@ export function AddWordView({
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Nghĩa Tiếng Việt <span className="text-rose-500">*</span>
+                Nghĩa Tiếng Việt
               </label>
               <input
                 type="text"
-                required
                 placeholder="VD: xin chào / học tập, học"
                 value={vietnamese}
                 onChange={(e) => setVietnamese(e.target.value)}
@@ -346,29 +351,35 @@ export function AddWordView({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-hanzi text-xl font-bold text-slate-900">
-                        {word.hanzi}
-                      </span>
+                      {word.hanzi && (
+                        <span className="font-hanzi text-xl font-bold text-slate-900">
+                          {word.hanzi}
+                        </span>
+                      )}
                       {word.pinyin && (
                         <span className="rounded-md bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700">
                           {word.pinyin}
                         </span>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => speakChinese(word.hanzi)}
-                        className="rounded-full p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
-                        title="Nghe phát âm tiếng Trung"
-                      >
-                        <Volume2 className="h-4 w-4" />
-                      </button>
+                      {word.hanzi && (
+                        <button
+                          type="button"
+                          onClick={() => speakChinese(word.hanzi)}
+                          className="rounded-full p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                          title="Nghe phát âm tiếng Trung"
+                        >
+                          <Volume2 className="h-4 w-4" />
+                        </button>
+                      )}
                       {searchQuery.trim() && (
                         <span className="text-xs text-slate-400">
                           • {formatDateVN(word.date)}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-slate-700">{word.vietnamese}</p>
+                    {word.vietnamese && (
+                      <p className="text-sm text-slate-700">{word.vietnamese}</p>
+                    )}
                     {word.note && (
                       <p className="flex items-center gap-1.5 text-xs text-amber-700">
                         <StickyNote className="h-3.5 w-3.5 shrink-0" />

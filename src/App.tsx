@@ -101,14 +101,14 @@ export default function App() {
     const map = new Map<string, ChineseWord>();
     for (const w of words) map.set(w.id, w);
     for (const w of imported) {
-      if (w.hanzi && w.vietnamese && w.date) {
+      if (w.date && (w.hanzi || w.pinyin || w.vietnamese || w.note)) {
         const id = w.id || generateId();
         map.set(id, {
           id,
           date: w.date,
-          hanzi: String(w.hanzi),
+          hanzi: String(w.hanzi ?? ''),
           pinyin: String(w.pinyin ?? ''),
-          vietnamese: String(w.vietnamese),
+          vietnamese: String(w.vietnamese ?? ''),
           note: String(w.note ?? ''),
           createdAt: w.createdAt || new Date().toISOString(),
         });

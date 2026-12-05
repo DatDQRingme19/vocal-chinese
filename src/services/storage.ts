@@ -81,9 +81,9 @@ function rowToWord(row: SupabaseRow): ChineseWord {
   return {
     id: row.id,
     date: row.date,
-    hanzi: row.hanzi,
+    hanzi: row.hanzi ?? '',
     pinyin: row.pinyin ?? '',
-    vietnamese: row.vietnamese,
+    vietnamese: row.vietnamese ?? '',
     note: row.note ?? '',
     createdAt: row.created_at,
   };
