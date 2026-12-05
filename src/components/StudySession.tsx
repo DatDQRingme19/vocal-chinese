@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  Pencil,
   RotateCcw,
   Save,
   StickyNote,
@@ -21,6 +22,7 @@ import {
   isVietnameseAnswerCorrect,
 } from '../utils/normalize';
 import { speakChinese } from '../utils/speech';
+import { HandwritingModal } from './HandwritingModal';
 import { StudyConfig } from './StudySetup';
 
 interface StudySessionProps {
@@ -49,6 +51,7 @@ export function StudySession({
   const [correctIds, setCorrectIds] = useState<Set<string>>(new Set());
   const [wrongIds, setWrongIds] = useState<Set<string>>(new Set());
   const [isFinished, setIsFinished] = useState(false);
+  const [isHandwritingOpen, setIsHandwritingOpen] = useState(false);
 
   const currentWord = queue[currentIndex];
   const isZhToVi = direction === 'zh-to-vi';
@@ -505,21 +508,36 @@ export function StudySession({
                 : 'Nhập Chữ Hán hoặc Pinyin (có dấu hay không dấu đều được):'}
             </label>
             <div className="flex gap-2">
-              <input
-                type="text"
-                autoFocus
-                value={userInput}
-                onChange={(e) => {
-                  setUserInput(e.target.value);
-                  if (checkResult !== 'idle') setCheckResult('idle');
-                }}
-                placeholder={
-                  isZhToVi
-                    ? 'Gõ nghĩa tiếng Việt...'
-                    : 'VD: 你好 hoặc ni hao...'
-                }
-                className="flex-1 rounded-xl border border-pink-200 px-4 py-3 text-base outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100"
-              />
+              <div className="relative flex-1">
+                <input
+                  type="text"
+                  autoFocus
+                  value={userInput}
+                  onChange={(e) => {
+                    setUserInput(e.target.value);
+                    if (checkResult !== 'idle') setCheckResult('idle');
+                  }}
+                  placeholder={
+                    isZhToVi
+                      ? 'Gõ nghĩa tiếng Việt...'
+                      : 'VD: 你好 hoặc ni hao...'
+                  }
+                  className={`w-full rounded-xl border border-pink-200 py-3 pl-4 text-base outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100 ${
+                    isZhToVi ? 'pr-4' : 'font-hanzi pr-11'
+                  }`}
+                />
+                {!isZhToVi && (
+                  <button
+                    type="button"
+                    onClick={() => setIsHandwritingOpen(true)}
+                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-1.5 text-pink-500 transition hover:bg-pink-50 hover:text-pink-600"
+                    title="Viết tay chữ Hán"
+                    aria-label="Mở bảng viết tay chữ Hán"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
               <button
                 type="submit"
                 className="rounded-xl bg-pink-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-pink-200 transition hover:bg-pink-600"
@@ -659,6 +677,17 @@ export function StudySession({
           className="w-full rounded-xl border border-slate-200 bg-amber-50/30 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-amber-400 focus:bg-white"
         />
       </section>
+
+      <HandwritingModal
+        isOpen={isHandwritingOpen}
+        value={userInput}
+        onChange={(nextVal) => {
+          setUserInput(nextVal);
+          if (checkResult !== 'idle') setCheckResult('idle');
+        }}
+        onClose={() => setIsHandwritingOpen(false)}
+        actionLabel="Xong"
+      />
     </div>
   );
 }

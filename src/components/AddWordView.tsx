@@ -3,6 +3,7 @@ import {
   Calendar,
   Check,
   Edit3,
+  Pencil,
   Plus,
   Search,
   StickyNote,
@@ -14,6 +15,7 @@ import { ChineseWord } from '../types';
 import { formatDateVN, getTodayDateString } from '../utils/dates';
 import { stripPinyinTones } from '../utils/normalize';
 import { speakChinese } from '../utils/speech';
+import { HandwritingModal } from './HandwritingModal';
 
 interface AddWordViewProps {
   words: ChineseWord[];
@@ -36,6 +38,9 @@ export function AddWordView({
   const [searchQuery, setSearchQuery] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<ChineseWord | null>(null);
+  const [handwritingTarget, setHandwritingTarget] = useState<
+    'add' | 'search' | 'edit' | null
+  >(null);
 
   const dateCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -147,13 +152,24 @@ export function AddWordView({
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
                 Tiếng Trung (Chữ Hán)
               </label>
-              <input
-                type="text"
-                placeholder="VD: 你好, 学习"
-                value={hanzi}
-                onChange={(e) => setHanzi(e.target.value)}
-                className="font-hanzi w-full rounded-xl border border-pink-200 px-3.5 py-2.5 text-base outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100"
-              />
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="VD: 你好, 学习"
+                  value={hanzi}
+                  onChange={(e) => setHanzi(e.target.value)}
+                  className="font-hanzi w-full rounded-xl border border-pink-200 py-2.5 pr-11 pl-3.5 text-base outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100"
+                />
+                <button
+                  type="button"
+                  onClick={() => setHandwritingTarget('add')}
+                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-1.5 text-pink-500 transition hover:bg-pink-50 hover:text-pink-600"
+                  title="Viết tay chữ Hán"
+                  aria-label="Mở bảng viết tay chữ Hán"
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div>
@@ -258,8 +274,17 @@ export function AddWordView({
               placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-pink-200 bg-pink-50/50 py-2 pr-3 pl-9 text-sm outline-none transition focus:border-pink-400 focus:bg-white"
+              className="w-full rounded-xl border border-pink-200 bg-pink-50/50 py-2 pr-10 pl-9 text-sm outline-none transition focus:border-pink-400 focus:bg-white"
             />
+            <button
+              type="button"
+              onClick={() => setHandwritingTarget('search')}
+              className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-lg p-1.5 text-pink-500 transition hover:bg-pink-100/80 hover:text-pink-600"
+              title="Tìm bằng viết tay chữ Hán"
+              aria-label="Mở bảng viết tay để tìm kiếm"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
@@ -277,15 +302,26 @@ export function AddWordView({
                 return (
                   <li key={word.id} className="space-y-3 py-4">
                     <div className="grid gap-3 sm:grid-cols-3">
-                      <input
-                        type="text"
-                        value={editDraft.hanzi}
-                        onChange={(e) =>
-                          setEditDraft({ ...editDraft, hanzi: e.target.value })
-                        }
-                        placeholder="Tiếng Trung (Chữ Hán)"
-                        className="font-hanzi rounded-lg border border-pink-200 px-3 py-2 text-sm outline-none focus:border-pink-400"
-                      />
+                      <div className="relative">
+                        <input
+                          type="text"
+                          value={editDraft.hanzi}
+                          onChange={(e) =>
+                            setEditDraft({ ...editDraft, hanzi: e.target.value })
+                          }
+                          placeholder="Tiếng Trung (Chữ Hán)"
+                          className="font-hanzi w-full rounded-lg border border-pink-200 py-2 pr-9 pl-3 text-sm outline-none focus:border-pink-400"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setHandwritingTarget('edit')}
+                          className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-md p-1 text-pink-500 transition hover:bg-pink-50 hover:text-pink-600"
+                          title="Viết tay chữ Hán"
+                          aria-label="Mở bảng viết tay chữ Hán"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                       <input
                         type="text"
                         value={editDraft.pinyin}
@@ -412,6 +448,30 @@ export function AddWordView({
           </ul>
         )}
       </section>
+
+      <HandwritingModal
+        isOpen={handwritingTarget !== null}
+        value={
+          handwritingTarget === 'add'
+            ? hanzi
+            : handwritingTarget === 'search'
+              ? searchQuery
+              : handwritingTarget === 'edit' && editDraft
+                ? editDraft.hanzi
+                : ''
+        }
+        onChange={(nextVal) => {
+          if (handwritingTarget === 'add') {
+            setHanzi(nextVal);
+          } else if (handwritingTarget === 'search') {
+            setSearchQuery(nextVal);
+          } else if (handwritingTarget === 'edit' && editDraft) {
+            setEditDraft({ ...editDraft, hanzi: nextVal });
+          }
+        }}
+        onClose={() => setHandwritingTarget(null)}
+        actionLabel={handwritingTarget === 'search' ? 'Tìm kiếm' : 'Xong'}
+      />
     </div>
   );
 }
